@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code 256 Limited - Build the Impossible</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.1) 1px,
+        transparent 1px
+      );
+      background-size: 50px 50px;
+      animation: float 20s infinite linear;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      animation: pulse 2s infinite;
+    }
+
+    .tagline {
+      font-size: 3rem;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+    }
+
+    .cta-button {
+      background: white;
+      color: #1e3c72;
+      padding: 1rem 3rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* --- WHAT WE DO --- */
+    .services {
+      padding: 5rem 2rem;
+      background: white;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      padding: 2rem;
+      border-radius: 10px;
+      background: #f8f9fa;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(30, 60, 114, 0.2);
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8eef5 100%);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      color: #1e3c72;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    /* --- FEATURED PROJECTS --- */
+    .projects {
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8eef5 100%);
+    }
+
+    .projects h2 {
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .project-item {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .project-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(30, 60, 114, 0.15);
+    }
+
+    .project-item h3 {
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .project-item p {
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* --- CONTACT --- */
+    .contact {
+      padding: 5rem 2rem;
+      background: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a {
+      color: #2a5298;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-item a:hover {
+      color: #1e3c72;
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #1e3c72;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .footer-links {
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1rem;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 992px) {
+      .services-grid,
+      .project-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid,
+      .project-list {
+        grid-template-columns: 1fr;
+      }
+
+      .tagline {
+        font-size: 2rem;
+      }
+
+      .services h2,
+      .projects h2,
+      .contact h2 {
+        font-size: 2rem;
+      }
+
+      .service-icon {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="logo">CODE 256</div>
+      <h1 class="tagline">Build the Impossible</h1>
+      <p class="subtitle">
+        Creating trustworthy and inspiring solutions through innovation and
+        technology
+      </p>
+      <a
+        href="mailto:codeug256@gmail.com?subject=Project Inquiry&body=Hello Code 256 Team,%0D%0A%0D%0AI am interested in discussing a project with you.%0D%0A%0D%0APlease contact me at your earliest convenience.%0D%0A%0D%0AThank you!"
+        class="cta-button"
+        >Get Started</a
+      >
+    </div>
+  </section>
+
+  <section class="services">
+    <h2>What We Do</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🌐</span>
+        <h3>Websites</h3>
+        <p>
+          Custom-designed websites that bring your vision to life with modern,
+          responsive designs.
+        </p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📱</span>
+        <h3>Mobile Apps</h3>
+        <p>
+          Award-winning mobile applications for iOS and Android that engage your
+          users.
+        </p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💻</span>
+        <h3>Software</h3>
+        <p>
+          Tailored software solutions that solve real-world problems for
+          businesses and startups.
+        </p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎨</span>
+        <h3>UX/UI Design</h3>
+        <p>
+          Beautiful, intuitive interfaces that deliver exceptional user
+          experiences and drive engagement.
+        </p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📊</span>
+        <h3>Marketing</h3>
+        <p>
+          Strategic digital marketing solutions to amplify your brand and reach
+          your target audience.
+        </p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🤖</span>
+        <h3>AI Automation</h3>
+        <p>
+          Intelligent automation solutions powered by AI to streamline your
+          business operations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects">
+    <h2>Featured Projects</h2>
+    <div class="project-list">
+      <div class="project-item">
+        <h3>🚗 Makanika Dot Com</h3>
+        <p>
+          We connect vehicle owners with a network of trusted service providers,
+          including mechanics, fuel stations, towing services, insurance
+          companies, and more.
+        </p>
+      </div>
+      <div class="project-item">
+        <h3>💼 Fortune 500 Klub</h3>
+        <p>
+          A visionary business network leveraging collaboration to build
+          investment ecosystems that transform East Africa’s business landscape.
+        </p>
+      </div>
+      <div class="project-item">
+        <h3>🛒 Market Garden App</h3>
+        <p>
+          An e-sales platform empowering market women in Uganda to sell fresh
+          produce, with mobile payments and delivery integration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <strong>Email:</strong>
+        <a href="mailto:codeug256@gmail.com">codeug256@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <strong>Phone:</strong>
+        <a href="tel:+256700426822">+256 700 426 822</a>
+      </div>
+      <div class="contact-item">
+        <strong>Location:</strong> Kanjokya House, Hive Colab<br />Kanjokya
+        Street, Kamokya, Kampala
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+    <p>&copy; 2025 Code 256 Limited. All rights reserved.</p>
+    <p>Building the Impossible</p>
+  </footer>
+</body>
+</html>
